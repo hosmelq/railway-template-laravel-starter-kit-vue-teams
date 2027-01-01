@@ -20,10 +20,11 @@ test('does not send verification notification if email is verified', function ()
     Notification::fake();
 
     $user = User::factory()->create();
+    $team = $user->personalTeam();
 
     $this->actingAs($user)
         ->post(route('verification.send'))
-        ->assertRedirect('/dashboard');
+        ->assertRedirect("/{$team->slug}/dashboard");
 
     Notification::assertNothingSent();
 });

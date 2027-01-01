@@ -76,13 +76,14 @@ test('email is not verified with invalid user id', function () {
 
 test('verified user is redirected to dashboard from verification prompt', function () {
     $user = User::factory()->create();
+    $team = $user->personalTeam();
 
     Event::fake();
 
     $response = $this->actingAs($user)->get(route('verification.notice'));
 
     Event::assertNotDispatched(Verified::class);
-    $response->assertRedirect('/dashboard');
+    $response->assertRedirect("/{$team->slug}/dashboard");
 });
 
 test('already verified user visiting verification link is redirected without firing event again', function () {
